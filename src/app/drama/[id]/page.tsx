@@ -132,16 +132,16 @@ export default async function DramaPage({
 
         {/* 第 3 栏：数据舱 (同步配置库) */}
         <div className="flex-1 w-full animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300 fill-mode-both">
-          <div className="bg-black/40 backdrop-blur-2xl rounded-2xl border border-white/10 shadow-2xl overflow-hidden flex flex-col">
+          <div className="bg-black/40 backdrop-blur-2xl rounded-2xl border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[calc(100vh-160px)]">
             
-            <div className="border-b border-white/10 bg-transparent px-8 pt-8 pb-6 flex flex-col space-y-1.5">
+            <div className="border-b border-white/10 bg-transparent px-8 pt-8 pb-6 flex flex-col space-y-1.5 shrink-0">
               <h3 className="text-xl font-bold tracking-tight text-white/90">同步配置库</h3>
               <div className="text-white/50 text-sm mt-2 font-light">
                 已为此剧集设定的弹幕偏移。
               </div>
             </div>
             
-            <div className="p-8 space-y-3">
+            <div className="p-8 space-y-3 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {/* 全局偏移 */}
               <div className={`flex items-center justify-between p-4 rounded-xl border transition-colors ${globalOffset !== null ? 'bg-white/5 border-white/10 hover:bg-white/10' : 'bg-white/5 border-white/5 border-dashed opacity-60'}`}>
                 <div>
