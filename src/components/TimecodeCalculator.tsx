@@ -46,6 +46,19 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
     setHasCalculated(true);
   };
 
+  const handleTimeChange = (e: React.ChangeEvent<HTMLInputElement>, setter: (v: string) => void) => {
+    let val = e.target.value.replace(/\D/g, ''); // 只保留数字
+    if (val.length > 6) val = val.slice(0, 6); // 最大支持 HHMMSS
+    
+    let formatted = val;
+    if (val.length >= 5) {
+      formatted = `${val.slice(0, 2)}:${val.slice(2, 4)}:${val.slice(4)}`;
+    } else if (val.length >= 3) {
+      formatted = `${val.slice(0, 2)}:${val.slice(2)}`;
+    }
+    setter(formatted);
+  };
+
   const handleSave = async (isGlobal: boolean) => {
     if (!hasCalculated) return;
     setIsSaving(true);
@@ -90,8 +103,10 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
             <label className="text-xs text-white/50 tracking-widest uppercase font-medium">韩小圈 (已删减)</label>
             <Input 
               placeholder="00:00" 
+              inputMode="numeric"
+              maxLength={8}
               value={hxTime}
-              onChange={(e) => setHxTime(e.target.value)}
+              onChange={(e) => handleTimeChange(e, setHxTime)}
               className="font-mono text-xl h-11 bg-white/5 border-white/10 text-white focus-visible:ring-[#E50914] focus-visible:border-[#E50914] placeholder:text-white/20 text-center rounded-xl shadow-inner transition-all"
             />
           </div>
@@ -99,8 +114,10 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
             <label className="text-xs text-white/50 tracking-widest uppercase font-medium">Emby (完整版)</label>
             <Input 
               placeholder="00:00" 
+              inputMode="numeric"
+              maxLength={8}
               value={embyTime}
-              onChange={(e) => setEmbyTime(e.target.value)}
+              onChange={(e) => handleTimeChange(e, setEmbyTime)}
               className="font-mono text-xl h-11 bg-white/5 border-white/10 text-white focus-visible:ring-[#E50914] focus-visible:border-[#E50914] placeholder:text-white/20 text-center rounded-xl shadow-inner transition-all"
             />
           </div>
