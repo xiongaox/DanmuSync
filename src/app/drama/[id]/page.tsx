@@ -1,23 +1,15 @@
 import { getKdramaDetails, getSeasonDetails } from "@/lib/tmdb";
 import { TimecodeCalculator } from "@/components/TimecodeCalculator";
+import { ConfigLibrary } from "@/components/ConfigLibrary";
 import Image from "next/image";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { db } from "@/db";
 import { offsets } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { ArrowLeft } from "lucide-react";
 
 export const dynamic = 'force-dynamic';
-
-function formatOffsetStr(seconds: number): string {
-  const sign = seconds >= 0 ? '+' : '-';
-  const abs = Math.abs(seconds);
-  const m = Math.floor(abs / 60).toString().padStart(2, '0');
-  const s = (abs % 60).toString().padStart(2, '0');
-  return `${sign}${m}:${s}`;
-}
 
 export default async function DramaPage({
   params,
@@ -30,13 +22,6 @@ export default async function DramaPage({
   const savedOffsets = await db.select().from(offsets).where(eq(offsets.tmdbId, parseInt(id, 10)));
   const globalOffsets = savedOffsets.filter(o => o.season === null && o.episode === null);
   const episodeOffsets = savedOffsets.filter(o => o.season !== null && o.episode !== null);
-
-  // 构建单集偏移映射 (key: "S01E01")
-  const episodeOffsetMap = new Map<string, number>();
-  episodeOffsets.forEach(eo => {
-    const key = `S${String(eo.season).padStart(2, '0')}E${String(eo.episode).padStart(2, '0')}`;
-    episodeOffsetMap.set(key, eo.offsetInSeconds);
-  });
 
   // 获取所有季的剧集列表
   const seasons = drama.seasons?.filter((s: any) => s.season_number > 0) || [];
@@ -57,8 +42,6 @@ export default async function DramaPage({
       }
     } catch { /* 季数据获取失败时静默跳过 */ }
   }
-
-  const globalOffset = globalOffsets.length > 0 ? globalOffsets[0].offsetInSeconds : null;
 
   const posterUrl = drama.poster_path ? `https://image.tmdb.org/t/p/w500${drama.poster_path}` : null;
   const backdropUrl = drama.backdrop_path ? `https://image.tmdb.org/t/p/original${drama.backdrop_path}` : posterUrl;
@@ -132,60 +115,12 @@ export default async function DramaPage({
 
         {/* 第 3 栏：数据舱 (同步配置库) */}
         <div className="flex-1 w-full animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300 fill-mode-both">
-          <div className="bg-black/40 backdrop-blur-2xl rounded-2xl border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[calc(100vh-160px)]">
-            
-            <div className="border-b border-white/10 bg-transparent px-8 pt-8 pb-6 flex flex-col space-y-1.5 shrink-0">
-              <h3 className="text-xl font-bold tracking-tight text-white/90">同步配置库</h3>
-              <div className="text-white/50 text-sm mt-2 font-light">
-                已为此剧集设定的弹幕偏移。
-              </div>
-            </div>
-            
-            <div className="px-8 pt-8 pb-4 shrink-0">
-              {/* 全局偏移 - 固定不滚动 */}
-              <div className={`flex items-center justify-between p-4 rounded-xl border transition-colors ${globalOffset !== null ? 'bg-white/5 border-white/10 hover:bg-white/10' : 'bg-white/5 border-white/5 border-dashed opacity-60'}`}>
-                <div>
-                  <div className={`font-semibold text-sm ${globalOffset !== null ? 'text-white/90' : 'text-white/70'}`}>全局时间差</div>
-                  <div className={`text-xs mt-1 ${globalOffset !== null ? 'text-white/50' : 'text-white/40'}`}>
-                    {globalOffset !== null ? '默认应用于未单独配置的集数' : '暂未配置全局偏移'}
-                  </div>
-                </div>
-                <div className={`font-mono px-3 py-1.5 rounded-md font-bold ${globalOffset !== null ? 'text-[#E50914] bg-[#E50914]/10 shadow-inner' : 'text-white/30 bg-white/5'}`}>
-                  {globalOffset !== null ? formatOffsetStr(globalOffset) : '--:--'}
-                </div>
-              </div>
-            </div>
-
-            {/* 剧集列表 - 可滚动区域 */}
-            {allEpisodes.length > 0 && (
-              <div className="flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-8 pb-8">
-                <Separator className="bg-white/10 mb-4" />
-                <div className="space-y-2">
-                  {allEpisodes.map(ep => {
-                    const epOffset = episodeOffsetMap.get(ep.key);
-                    const hasCustom = epOffset !== undefined;
-                    return (
-                      <div key={ep.key} className="flex items-center justify-between px-4 py-3 rounded-lg hover:bg-white/5 transition-colors group">
-                        <div className="flex items-center gap-3 min-w-0">
-                          <span className="text-xs font-mono text-white/30 shrink-0 w-12">E{String(ep.episode).padStart(2, '0')}</span>
-                          <span className="text-sm text-white/70 truncate">{ep.name}</span>
-                        </div>
-                        {hasCustom ? (
-                          <div className="font-mono text-xs text-[#E50914] bg-[#E50914]/10 px-2.5 py-1 rounded font-bold shrink-0 ml-3">
-                            {formatOffsetStr(epOffset)}
-                          </div>
-                        ) : globalOffset !== null ? (
-                          <div className="font-mono text-xs text-white/20 px-2.5 py-1 rounded shrink-0 ml-3">
-                            继承全局
-                          </div>
-                        ) : null}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
+          <ConfigLibrary
+            dramaId={id}
+            globalOffsetRecord={globalOffsets.length > 0 ? globalOffsets[0] : null}
+            episodeOffsets={episodeOffsets}
+            allEpisodes={allEpisodes}
+          />
         </div>
 
       </div>
