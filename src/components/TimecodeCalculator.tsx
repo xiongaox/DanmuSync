@@ -75,8 +75,8 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
 
   return (
     <Card className="bg-black/40 backdrop-blur-2xl border border-white/10 text-white shadow-2xl rounded-2xl overflow-hidden">
-      {/* 优化1：移除 Header 的背景色，使其无缝融合 */}
-      <CardHeader className="border-b border-white/10 bg-transparent pb-6">
+      {/* 优化1：修正 Header 边距，使其与 Content (p-8) 左侧对齐，增加上边距 */}
+      <CardHeader className="border-b border-white/10 bg-transparent p-8 pb-6">
         <CardTitle className="text-xl font-bold tracking-tight text-white/90">弹幕时间轴同步</CardTitle>
         <CardDescription className="text-white/50 text-sm mt-2 font-light">
           寻找两端画面中同一句台词，输入它们的时间码 (如 01:25) 以得出精确差值。
@@ -113,8 +113,8 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
           计算时间差
         </Button>
 
-        {/* 优化2：默认展示时间轴，不再用 offset !== null 判断 */}
-        <div className="mt-8 p-6 rounded-xl bg-black/60 border border-white/5 flex flex-col items-center justify-center space-y-6 shadow-inner animate-in zoom-in-95 duration-500">
+        {/* 优化2：去掉多余的黑色背景 div，让结果直接流排，并缩小与上方按钮的间距 */}
+        <div className="w-full flex flex-col items-center justify-center space-y-6 animate-in fade-in duration-500 pt-2">
           <div className="text-center">
             <span className="text-xs text-white/40 tracking-widest uppercase block mb-2 font-medium">基准偏移结果</span>
             <span className="text-5xl font-mono text-[#E50914] font-bold drop-shadow-md">
@@ -126,7 +126,7 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
           </div>
           
           {/* 优化5：时间轴设计更宽松 (h-28, space-y-8, -top-8, -bottom-8) */}
-          <div className="w-full h-28 relative overflow-hidden flex flex-col justify-center space-y-8 px-8 mt-4 bg-white/5 rounded-xl border border-white/5">
+          <div className="w-full h-28 relative overflow-hidden flex flex-col justify-center space-y-8 px-8 bg-white/5 rounded-xl border border-white/5">
              <div className="h-1 bg-white/20 relative w-full self-center rounded-full">
                 <div className="absolute left-0 -top-8 text-[10px] text-white/40 font-mono tracking-wider">韩小圈</div>
                 <div className="absolute left-1/2 w-2 h-2 -ml-1 -mt-0.5 rounded-full bg-white shadow-[0_0_8px_white]"></div>
@@ -142,7 +142,7 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
           
           {/* 优化2：仅在计算出结果后显示保存按钮 */}
           {hasCalculated && (
-            <div className="w-full pt-6 mt-4 border-t border-white/10 flex flex-col gap-4 animate-in fade-in duration-500">
+            <div className="w-full pt-4 mt-2 border-t border-white/10 flex flex-col gap-4 animate-in fade-in duration-500">
                 {!showEpisodeInput ? (
                   <div className="flex gap-3 w-full">
                     {/* 优化4：精简文案，增加高度 h-[52px]，加粗字体 */}
