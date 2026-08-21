@@ -109,10 +109,6 @@ export default async function DramaPage({
               <h3 className="text-xl font-bold tracking-tight text-white/90">同步配置库</h3>
               <div className="text-white/50 text-sm mt-2 font-light">
                 已为此剧集设定的弹幕偏移。
-                <br/>
-                <span className="text-[#E50914] text-xs mt-1 inline-block font-medium bg-[#E50914]/10 px-2 py-0.5 rounded">
-                  💡 若需更新，请在上方重新保存，即可覆盖原数据。
-                </span>
               </div>
             </div>
             
