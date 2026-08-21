@@ -105,7 +105,7 @@ export default async function DramaPage({
         <div className="flex-1 w-full animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300 fill-mode-both">
           <div className="bg-black/40 backdrop-blur-2xl rounded-2xl border border-white/10 shadow-2xl overflow-hidden flex flex-col">
             
-            <div className="border-b border-white/10 bg-transparent px-8 pt-4 pb-6 flex flex-col space-y-1.5">
+            <div className="border-b border-white/10 bg-transparent px-8 pt-8 pb-6 flex flex-col space-y-1.5">
               <h3 className="text-xl font-bold tracking-tight text-white/90">同步配置库</h3>
               <div className="text-white/50 text-sm mt-2 font-light">
                 已为此剧集设定的弹幕偏移。

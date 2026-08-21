@@ -88,7 +88,7 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
   return (
     <div className="bg-black/40 backdrop-blur-2xl border border-white/10 text-white shadow-2xl rounded-2xl overflow-hidden flex flex-col">
       {/* Header - 与右侧栏完全一致的结构和间距 */}
-      <div className="border-b border-white/10 bg-transparent px-8 pt-4 pb-6 flex flex-col space-y-1.5">
+      <div className="border-b border-white/10 bg-transparent px-8 pt-8 pb-6 flex flex-col space-y-1.5">
         <h3 className="text-xl font-bold tracking-tight text-white/90">弹幕时间轴同步</h3>
         <div className="text-white/50 text-sm mt-2 font-light">
           输入两端画面同一句台词的时间码 (如 01:25) 以计算精确差值。
