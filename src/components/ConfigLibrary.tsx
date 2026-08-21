@@ -88,24 +88,24 @@ function OffsetActions({
   return (
     <div className="relative group/offset shrink-0 ml-3">
       {/* 时间数值 - 悬停时隐藏 */}
-      <div className="font-mono text-xs text-[#E50914] bg-[#E50914]/10 px-2.5 py-1 rounded font-bold group-hover/offset:opacity-0 transition-opacity">
+      <div className="font-mono text-base text-[#E50914] bg-[#E50914]/10 px-4 py-2 rounded-lg font-bold group-hover/offset:opacity-0 transition-opacity">
         {formatOffsetStr(record.offsetInSeconds)}
       </div>
       {/* 编辑/删除按钮 - 悬停时出现，覆盖在时间上方 */}
-      <div className="absolute inset-0 flex items-center justify-center gap-1 opacity-0 group-hover/offset:opacity-100 transition-opacity">
+      <div className="absolute inset-0 flex items-center justify-center gap-1.5 opacity-0 group-hover/offset:opacity-100 transition-opacity">
         <button
           onClick={startEdit}
-          className="p-1.5 rounded-md bg-white/10 text-white/70 hover:bg-white/20 hover:text-white transition-colors"
+          className="p-2 rounded-md bg-white/10 text-white/70 hover:bg-white/20 hover:text-white transition-colors"
           title="编辑"
         >
-          <Pencil className="w-3.5 h-3.5" />
+          <Pencil className="w-4 h-4" />
         </button>
         <button
           onClick={() => onDelete(record.id)}
-          className="p-1.5 rounded-md bg-white/10 text-white/70 hover:bg-[#E50914]/20 hover:text-[#E50914] transition-colors"
+          className="p-2 rounded-md bg-white/10 text-white/70 hover:bg-[#E50914]/20 hover:text-[#E50914] transition-colors"
           title="删除"
         >
-          <Trash2 className="w-3.5 h-3.5" />
+          <Trash2 className="w-4 h-4" />
         </button>
       </div>
     </div>

@@ -172,13 +172,13 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
                 ) : (
                   <div className="flex flex-col gap-4 p-5 bg-black/50 rounded-xl border border-white/10 animate-in slide-in-from-top-2 duration-300">
                     <div className="flex gap-4">
-                       <div className="flex-1 space-y-2">
+                       <div className="flex-1 space-y-3">
                          <label className="text-xs text-white/50 tracking-wider">季 (Season)</label>
-                         <Input type="number" value={season} onChange={e=>setSeason(e.target.value)} className="bg-white/5 border-white/10 text-white focus-visible:ring-white/20 h-10 text-center" />
+                         <Input type="number" value={season} onChange={e=>setSeason(e.target.value)} className="bg-white/5 border-white/10 text-white focus-visible:ring-white/20 h-10 text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
                        </div>
-                       <div className="flex-1 space-y-2">
+                       <div className="flex-1 space-y-3">
                          <label className="text-xs text-white/50 tracking-wider">集 (Episode)</label>
-                         <Input type="number" value={episode} onChange={e=>setEpisode(e.target.value)} className="bg-white/5 border-white/10 text-white focus-visible:ring-white/20 h-10 text-center" />
+                         <Input type="number" value={episode} onChange={e=>setEpisode(e.target.value)} className="bg-white/5 border-white/10 text-white focus-visible:ring-white/20 h-10 text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
                        </div>
                     </div>
                     <div className="flex gap-3">
