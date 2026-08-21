@@ -58,6 +58,29 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
     setter(formatted);
   };
 
+  const handleMark = async () => {
+    setIsSaving(true);
+    try {
+      const res = await fetch('/api/offsets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          tmdbId: dramaId,
+          season: null,
+          episode: null,
+          offsetInSeconds: 0
+        })
+      });
+      if (!res.ok) throw new Error("保存失败");
+      router.refresh();
+    } catch (error) {
+      console.error(error);
+      alert("标记失败，请检查网络");
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
   const handleSave = async (isGlobal: boolean) => {
     if (!hasCalculated) return;
     setIsSaving(true);
@@ -122,12 +145,22 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
           </div>
         </div>
 
-        <Button 
-          onClick={calculate}
-          className="w-full h-12 bg-[#E50914] text-white hover:bg-[#B80710] font-bold text-lg rounded-xl shadow-[0_0_15px_rgba(229,9,20,0.4)] transition-all duration-300 hover:shadow-[0_0_25px_rgba(229,9,20,0.6)]"
-        >
-          计算时间差
-        </Button>
+        <div className="flex gap-3">
+          <Button 
+            onClick={calculate}
+            className="flex-[7] h-12 bg-[#E50914] text-white hover:bg-[#B80710] font-bold text-lg rounded-xl shadow-[0_0_15px_rgba(229,9,20,0.4)] transition-all duration-300 hover:shadow-[0_0_25px_rgba(229,9,20,0.6)]"
+          >
+            计算时间差
+          </Button>
+          <Button 
+            onClick={handleMark}
+            disabled={isSaving}
+            variant="outline"
+            className="flex-[3] h-12 border-white/20 text-white hover:bg-white/10 font-bold text-lg rounded-xl bg-white/5 transition-all duration-300"
+          >
+            {isSaving ? "..." : "标记"}
+          </Button>
+        </div>
 
         {/* 优化2：去掉多余的黑色背景 div，让结果直接流排，并缩小与上方按钮的间距 */}
         <div className="w-full flex flex-col items-center justify-center space-y-6 animate-in fade-in duration-500 pt-2">
