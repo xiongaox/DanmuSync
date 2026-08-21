@@ -1,4 +1,4 @@
-import { getKdramaDetails } from "@/lib/tmdb";
+import { getKdramaDetails, getSeasonDetails } from "@/lib/tmdb";
 import { TimecodeCalculator } from "@/components/TimecodeCalculator";
 import Image from "next/image";
 import Link from "next/link";
@@ -30,6 +30,35 @@ export default async function DramaPage({
   const savedOffsets = await db.select().from(offsets).where(eq(offsets.tmdbId, parseInt(id, 10)));
   const globalOffsets = savedOffsets.filter(o => o.season === null && o.episode === null);
   const episodeOffsets = savedOffsets.filter(o => o.season !== null && o.episode !== null);
+
+  // 构建单集偏移映射 (key: "S01E01")
+  const episodeOffsetMap = new Map<string, number>();
+  episodeOffsets.forEach(eo => {
+    const key = `S${String(eo.season).padStart(2, '0')}E${String(eo.episode).padStart(2, '0')}`;
+    episodeOffsetMap.set(key, eo.offsetInSeconds);
+  });
+
+  // 获取所有季的剧集列表
+  const seasons = drama.seasons?.filter((s: any) => s.season_number > 0) || [];
+  const allEpisodes: { season: number; episode: number; name: string; key: string }[] = [];
+  
+  for (const s of seasons) {
+    try {
+      const seasonData = await getSeasonDetails(id, s.season_number);
+      if (seasonData.episodes) {
+        for (const ep of seasonData.episodes) {
+          allEpisodes.push({
+            season: s.season_number,
+            episode: ep.episode_number,
+            name: ep.name || `第 ${ep.episode_number} 集`,
+            key: `S${String(s.season_number).padStart(2, '0')}E${String(ep.episode_number).padStart(2, '0')}`,
+          });
+        }
+      }
+    } catch { /* 季数据获取失败时静默跳过 */ }
+  }
+
+  const globalOffset = globalOffsets.length > 0 ? globalOffsets[0].offsetInSeconds : null;
 
   const posterUrl = drama.poster_path ? `https://image.tmdb.org/t/p/w500${drama.poster_path}` : null;
   const backdropUrl = drama.backdrop_path ? `https://image.tmdb.org/t/p/original${drama.backdrop_path}` : posterUrl;
@@ -113,41 +142,48 @@ export default async function DramaPage({
             </div>
             
             <div className="p-8 space-y-3">
-              {globalOffsets.length > 0 ? globalOffsets.map(go => (
-                <div key={go.id} className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-                  <div>
-                    <div className="font-semibold text-white/90 text-sm">全局时间差</div>
-                    <div className="text-xs text-white/50 mt-1">默认应用于未单独配置的集数</div>
-                  </div>
-                  <div className="font-mono text-[#E50914] bg-[#E50914]/10 px-3 py-1.5 rounded-md font-bold shadow-inner">
-                    {formatOffsetStr(go.offsetInSeconds)}
+              {/* 全局偏移 */}
+              <div className={`flex items-center justify-between p-4 rounded-xl border transition-colors ${globalOffset !== null ? 'bg-white/5 border-white/10 hover:bg-white/10' : 'bg-white/5 border-white/5 border-dashed opacity-60'}`}>
+                <div>
+                  <div className={`font-semibold text-sm ${globalOffset !== null ? 'text-white/90' : 'text-white/70'}`}>全局时间差</div>
+                  <div className={`text-xs mt-1 ${globalOffset !== null ? 'text-white/50' : 'text-white/40'}`}>
+                    {globalOffset !== null ? '默认应用于未单独配置的集数' : '暂未配置全局偏移'}
                   </div>
                 </div>
-              )) : (
-                <div className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/5 border-dashed opacity-60">
-                  <div>
-                    <div className="font-semibold text-white/70 text-sm">全局时间差</div>
-                    <div className="text-xs text-white/40 mt-1">暂未配置全局偏移</div>
-                  </div>
-                  <div className="font-mono text-white/30 bg-white/5 px-3 py-1.5 rounded-md font-bold">
-                    --:--
-                  </div>
+                <div className={`font-mono px-3 py-1.5 rounded-md font-bold ${globalOffset !== null ? 'text-[#E50914] bg-[#E50914]/10 shadow-inner' : 'text-white/30 bg-white/5'}`}>
+                  {globalOffset !== null ? formatOffsetStr(globalOffset) : '--:--'}
                 </div>
-              )}
+              </div>
 
-              {episodeOffsets.length > 0 && <Separator className="bg-white/10 my-4" />}
-              
-              {episodeOffsets.map(eo => (
-                <div key={eo.id} className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
-                  <div>
-                    <div className="font-semibold text-white/90 text-sm">S{String(eo.season).padStart(2, '0')} E{String(eo.episode).padStart(2, '0')}</div>
-                    <div className="text-xs text-white/50 mt-1">单集特例覆盖</div>
+              {/* 剧集列表 */}
+              {allEpisodes.length > 0 && (
+                <>
+                  <Separator className="bg-white/10 my-4" />
+                  <div className="space-y-2">
+                    {allEpisodes.map(ep => {
+                      const epOffset = episodeOffsetMap.get(ep.key);
+                      const hasCustom = epOffset !== undefined;
+                      return (
+                        <div key={ep.key} className="flex items-center justify-between px-4 py-3 rounded-lg hover:bg-white/5 transition-colors group">
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className="text-xs font-mono text-white/30 shrink-0 w-12">E{String(ep.episode).padStart(2, '0')}</span>
+                            <span className="text-sm text-white/70 truncate">{ep.name}</span>
+                          </div>
+                          {hasCustom ? (
+                            <div className="font-mono text-xs text-[#E50914] bg-[#E50914]/10 px-2.5 py-1 rounded font-bold shrink-0 ml-3">
+                              {formatOffsetStr(epOffset)}
+                            </div>
+                          ) : globalOffset !== null ? (
+                            <div className="font-mono text-xs text-white/20 px-2.5 py-1 rounded shrink-0 ml-3">
+                              继承全局
+                            </div>
+                          ) : null}
+                        </div>
+                      );
+                    })}
                   </div>
-                  <div className="font-mono text-white bg-white/10 px-3 py-1.5 rounded-md font-bold shadow-inner">
-                    {formatOffsetStr(eo.offsetInSeconds)}
-                  </div>
-                </div>
-              ))}
+                </>
+              )}
             </div>
           </div>
         </div>

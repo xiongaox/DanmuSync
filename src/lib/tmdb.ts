@@ -35,3 +35,21 @@ export async function getKdramaDetails(id: string) {
   if (!res.ok) throw new Error('Failed to fetch from TMDB');
   return res.json();
 }
+
+export async function getSeasonDetails(tvId: string, seasonNumber: number) {
+  const apiKey = process.env.TMDB_API_KEY;
+  if (!apiKey) throw new Error('TMDB_API_KEY is not set');
+
+  const res = await fetch(
+    `${TMDB_BASE_URL}/tv/${tvId}/season/${seasonNumber}?language=zh-CN`,
+    {
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        accept: 'application/json'
+      },
+      next: { revalidate: 3600 }
+    }
+  );
+  if (!res.ok) throw new Error('Failed to fetch season from TMDB');
+  return res.json();
+}
