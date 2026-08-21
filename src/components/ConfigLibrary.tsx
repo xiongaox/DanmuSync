@@ -125,6 +125,10 @@ export function ConfigLibrary({
 }) {
   const router = useRouter();
 
+  // Find unique seasons
+  const availableSeasons = Array.from(new Set(allEpisodes.map(ep => ep.season))).sort((a, b) => a - b);
+  const [activeSeason, setActiveSeason] = useState<number>(availableSeasons.length > 0 ? availableSeasons[0] : 1);
+
   const episodeOffsetMap = new Map<string, OffsetRecord>();
   episodeOffsets.forEach(eo => {
     const key = `S${String(eo.season).padStart(2, '0')}E${String(eo.episode).padStart(2, '0')}`;
@@ -151,6 +155,8 @@ export function ConfigLibrary({
     await fetch(`/api/offsets?id=${id}`, { method: 'DELETE' });
     router.refresh();
   };
+
+  const displayedEpisodes = allEpisodes.filter(ep => ep.season === activeSeason);
 
   return (
     <div className="bg-black/40 backdrop-blur-2xl rounded-2xl border border-white/10 shadow-2xl overflow-hidden flex flex-col max-h-[calc(100vh-160px)]">
@@ -181,16 +187,37 @@ export function ConfigLibrary({
 
       {/* 剧集列表 - 可滚动区域 */}
       {allEpisodes.length > 0 && (
-        <div className="flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-8 pb-8">
-          <Separator className="bg-white/10 mb-4" />
-          <div className="space-y-2">
-            {allEpisodes.map(ep => {
+        <div className="flex-1 overflow-y-hidden flex flex-col px-8 pb-8">
+          <Separator className="bg-white/10 mb-4 shrink-0" />
+          
+          {/* Season Switcher */}
+          {availableSeasons.length > 1 && (
+            <div className="flex gap-2 mb-4 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden shrink-0 pb-1">
+              {availableSeasons.map(seasonNum => (
+                <button
+                  key={seasonNum}
+                  onClick={() => setActiveSeason(seasonNum)}
+                  className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors whitespace-nowrap ${
+                    activeSeason === seasonNum
+                      ? "bg-white/20 text-white"
+                      : "bg-white/5 text-white/50 hover:bg-white/10 hover:text-white/80"
+                  }`}
+                >
+                  第 {seasonNum} 季
+                </button>
+              ))}
+            </div>
+          )}
+
+          {/* Episode List */}
+          <div className="flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden space-y-2">
+            {displayedEpisodes.map(ep => {
               const epRecord = episodeOffsetMap.get(ep.key);
               const hasCustom = !!epRecord;
               return (
                 <div key={ep.key} className="flex items-center justify-between px-4 py-3 rounded-lg hover:bg-white/5 transition-colors">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="text-xs font-mono text-white/30 shrink-0 w-12">E{String(ep.episode).padStart(2, '0')}</span>
+                    <span className="text-xs font-mono text-white/30 shrink-0 w-16">{ep.key}</span>
                     <span className="text-sm text-white/70 truncate">{ep.name}</span>
                   </div>
                   {hasCustom ? (
