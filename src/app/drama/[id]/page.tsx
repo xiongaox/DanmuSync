@@ -59,52 +59,50 @@ export default async function DramaPage({
         </Link>
       </header>
 
-      {/* 主体内容区 - 三个核心模块 (左1右2) */}
-      <div className="relative z-10 flex flex-col xl:flex-row gap-10 xl:gap-16 max-w-[1600px] mx-auto px-6 md:px-12 flex-1 w-full pb-20 items-start">
+      {/* 主体内容区 - 标准三栏结构 (左栏：海报+信息，中栏：计算器，右栏：配置库) */}
+      <div className="relative z-10 flex flex-col xl:flex-row gap-8 lg:gap-10 max-w-[1600px] mx-auto px-6 md:px-12 flex-1 w-full pb-20 items-start">
         
-        {/* 左侧大模块：海报与文字信息 */}
-        <div className="flex-1 flex flex-col md:flex-row gap-8 xl:gap-10 w-full animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-100 fill-mode-both">
-          {/* 海报容器 */}
-          <div className="w-full md:w-[280px] lg:w-[320px] shrink-0">
-            <div className="aspect-[2/3] w-full rounded-xl overflow-hidden bg-[#111111] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5 relative ring-1 ring-white/10">
-               {posterUrl ? (
-                 <Image
-                   src={posterUrl}
-                   alt={drama.name || "海报"}
-                   fill
-                   unoptimized={true}
-                   className="object-cover"
-                 />
-               ) : (
-                 <div className="w-full h-full flex items-center justify-center text-white/20">暂无海报</div>
-               )}
-            </div>
+        {/* 第 1 栏：海报与信息 (垂直堆叠) */}
+        <div className="w-full xl:w-[320px] shrink-0 flex flex-col space-y-6 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-100 fill-mode-both mx-auto xl:mx-0">
+          <div className="aspect-[2/3] w-full rounded-xl overflow-hidden bg-[#111111] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5 relative ring-1 ring-white/10">
+             {posterUrl ? (
+               <Image
+                 src={posterUrl}
+                 alt={drama.name || "海报"}
+                 fill
+                 unoptimized={true}
+                 className="object-cover"
+               />
+             ) : (
+               <div className="w-full h-full flex items-center justify-center text-white/20">暂无海报</div>
+             )}
           </div>
-
-          {/* 文字信息容器 */}
-          <div className="flex-1 flex flex-col pt-2 md:pt-4">
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3 tracking-tight drop-shadow-md">{drama.name || drama.original_name}</h1>
+          
+          <div className="flex flex-col text-center xl:text-left">
+            <h1 className="text-3xl md:text-4xl font-bold mb-2 tracking-tight drop-shadow-md">{drama.name || drama.original_name}</h1>
             {drama.original_name && drama.name !== drama.original_name && (
-              <h2 className="text-white/50 text-lg mb-6 font-light">{drama.original_name}</h2>
+              <h2 className="text-white/50 text-lg mb-5 font-light">{drama.original_name}</h2>
             )}
-            <div className="flex flex-wrap gap-2 mb-6">
+            <div className="flex flex-wrap justify-center xl:justify-start gap-2 mb-5">
               {drama.genres?.map((g: any) => (
                 <Badge key={g.id} variant="outline" className="border-white/20 text-white/70 bg-white/5 backdrop-blur-sm px-3 py-1 font-normal">
                   {g.name}
                 </Badge>
               ))}
             </div>
-            <p className="text-sm md:text-base text-white/60 leading-relaxed font-light">
+            <p className="text-sm text-white/60 leading-relaxed font-light text-left">
               {drama.overview || "暂无该剧的中文简介。"}
             </p>
           </div>
         </div>
 
-        {/* 右侧垂直堆叠模块：计算器与同步配置 */}
-        <div className="w-full xl:w-[45%] 2xl:w-[40%] shrink-0 flex flex-col space-y-8 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300 fill-mode-both">
-          
+        {/* 第 2 栏：操作台 (计算器) */}
+        <div className="flex-1 w-full animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200 fill-mode-both">
           <TimecodeCalculator dramaId={id} />
+        </div>
 
+        {/* 第 3 栏：数据舱 (同步配置库) */}
+        <div className="flex-1 w-full animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300 fill-mode-both">
           <div className="bg-black/40 backdrop-blur-2xl rounded-2xl border border-white/10 p-6 md:p-8 shadow-2xl">
             <h3 className="text-xl font-bold mb-1 tracking-tight text-white/90">同步配置库</h3>
             <p className="text-sm text-white/50 mb-6">
@@ -154,6 +152,7 @@ export default async function DramaPage({
             </div>
           </div>
         </div>
+
       </div>
     </div>
   );
