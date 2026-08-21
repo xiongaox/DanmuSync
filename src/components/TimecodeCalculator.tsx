@@ -25,7 +25,7 @@ function formatOffset(seconds: number): string {
   return `${sign}${m}:${s}`;
 }
 
-export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
+export function TimecodeCalculator({ dramaId, globalOffsetId }: { dramaId: string, globalOffsetId: number | null }) {
   const router = useRouter();
   const [hxTime, setHxTime] = useState("");
   const [embyTime, setEmbyTime] = useState("");
@@ -58,24 +58,31 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
     setter(formatted);
   };
 
-  const handleMark = async () => {
+  const handleMarkToggle = async () => {
     setIsSaving(true);
     try {
-      const res = await fetch('/api/offsets', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          tmdbId: dramaId,
-          season: null,
-          episode: null,
-          offsetInSeconds: 0
-        })
-      });
-      if (!res.ok) throw new Error("保存失败");
+      if (globalOffsetId) {
+        // Remove mark
+        const res = await fetch(`/api/offsets?id=${globalOffsetId}`, { method: 'DELETE' });
+        if (!res.ok) throw new Error("移除失败");
+      } else {
+        // Add mark
+        const res = await fetch('/api/offsets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            tmdbId: dramaId,
+            season: null,
+            episode: null,
+            offsetInSeconds: 0
+          })
+        });
+        if (!res.ok) throw new Error("保存失败");
+      }
       router.refresh();
     } catch (error) {
       console.error(error);
-      alert("标记失败，请检查网络");
+      alert("操作失败，请检查网络");
     } finally {
       setIsSaving(false);
     }
@@ -153,12 +160,16 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
             计算时间差
           </Button>
           <Button 
-            onClick={handleMark}
+            onClick={handleMarkToggle}
             disabled={isSaving}
             variant="outline"
-            className="flex-[3] h-12 border-white/20 text-white hover:bg-white/10 font-bold text-lg rounded-xl bg-white/5 transition-all duration-300"
+            className={`flex-[3] h-12 font-bold text-lg rounded-xl transition-all duration-300 ${
+              globalOffsetId 
+                ? "border-[#E50914]/50 text-[#E50914] hover:bg-[#E50914]/10 bg-transparent" 
+                : "border-white/20 text-white hover:bg-white/10 bg-white/5"
+            }`}
           >
-            {isSaving ? "..." : "标记"}
+            {isSaving ? "..." : globalOffsetId ? "移除" : "标记"}
           </Button>
         </div>
 

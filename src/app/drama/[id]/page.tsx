@@ -110,7 +110,10 @@ export default async function DramaPage({
 
         {/* 第 2 栏：操作台 (计算器) */}
         <div className="flex-1 w-full animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200 fill-mode-both">
-          <TimecodeCalculator dramaId={id} />
+          <TimecodeCalculator 
+            dramaId={id} 
+            globalOffsetId={globalOffsets.length > 0 ? globalOffsets[0].id : null}
+          />
         </div>
 
         {/* 第 3 栏：数据舱 (同步配置库) */}
