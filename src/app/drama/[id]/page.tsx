@@ -103,17 +103,20 @@ export default async function DramaPage({
 
         {/* 第 3 栏：数据舱 (同步配置库) */}
         <div className="flex-1 w-full animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300 fill-mode-both">
-          <div className="bg-black/40 backdrop-blur-2xl rounded-2xl border border-white/10 p-6 md:p-8 shadow-2xl">
-            <h3 className="text-xl font-bold mb-1 tracking-tight text-white/90">同步配置库</h3>
-            <p className="text-sm text-white/50 mb-6">
-              已为此剧集设定的弹幕偏移。
-              <br/>
-              <span className="text-[#E50914] text-xs mt-1 inline-block font-medium bg-[#E50914]/10 px-2 py-0.5 rounded">
-                💡 若需更新，请在上方重新保存，即可覆盖原数据。
-              </span>
-            </p>
+          <div className="bg-black/40 backdrop-blur-2xl rounded-2xl border border-white/10 shadow-2xl overflow-hidden flex flex-col">
             
-            <div className="space-y-3">
+            <div className="border-b border-white/10 bg-transparent px-8 pt-4 pb-6 flex flex-col space-y-1.5">
+              <h3 className="text-xl font-bold tracking-tight text-white/90">同步配置库</h3>
+              <div className="text-white/50 text-sm mt-2 font-light">
+                已为此剧集设定的弹幕偏移。
+                <br/>
+                <span className="text-[#E50914] text-xs mt-1 inline-block font-medium bg-[#E50914]/10 px-2 py-0.5 rounded">
+                  💡 若需更新，请在上方重新保存，即可覆盖原数据。
+                </span>
+              </div>
+            </div>
+            
+            <div className="p-8 space-y-3">
               {globalOffsets.length > 0 ? globalOffsets.map(go => (
                 <div key={go.id} className="flex items-center justify-between p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors">
                   <div>
