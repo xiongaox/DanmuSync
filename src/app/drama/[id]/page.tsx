@@ -141,8 +141,8 @@ export default async function DramaPage({
               </div>
             </div>
             
-            <div className="p-8 space-y-3 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-              {/* 全局偏移 */}
+            <div className="px-8 pt-8 pb-4 shrink-0">
+              {/* 全局偏移 - 固定不滚动 */}
               <div className={`flex items-center justify-between p-4 rounded-xl border transition-colors ${globalOffset !== null ? 'bg-white/5 border-white/10 hover:bg-white/10' : 'bg-white/5 border-white/5 border-dashed opacity-60'}`}>
                 <div>
                   <div className={`font-semibold text-sm ${globalOffset !== null ? 'text-white/90' : 'text-white/70'}`}>全局时间差</div>
@@ -154,37 +154,37 @@ export default async function DramaPage({
                   {globalOffset !== null ? formatOffsetStr(globalOffset) : '--:--'}
                 </div>
               </div>
-
-              {/* 剧集列表 */}
-              {allEpisodes.length > 0 && (
-                <>
-                  <Separator className="bg-white/10 my-4" />
-                  <div className="space-y-2">
-                    {allEpisodes.map(ep => {
-                      const epOffset = episodeOffsetMap.get(ep.key);
-                      const hasCustom = epOffset !== undefined;
-                      return (
-                        <div key={ep.key} className="flex items-center justify-between px-4 py-3 rounded-lg hover:bg-white/5 transition-colors group">
-                          <div className="flex items-center gap-3 min-w-0">
-                            <span className="text-xs font-mono text-white/30 shrink-0 w-12">E{String(ep.episode).padStart(2, '0')}</span>
-                            <span className="text-sm text-white/70 truncate">{ep.name}</span>
-                          </div>
-                          {hasCustom ? (
-                            <div className="font-mono text-xs text-[#E50914] bg-[#E50914]/10 px-2.5 py-1 rounded font-bold shrink-0 ml-3">
-                              {formatOffsetStr(epOffset)}
-                            </div>
-                          ) : globalOffset !== null ? (
-                            <div className="font-mono text-xs text-white/20 px-2.5 py-1 rounded shrink-0 ml-3">
-                              继承全局
-                            </div>
-                          ) : null}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </>
-              )}
             </div>
+
+            {/* 剧集列表 - 可滚动区域 */}
+            {allEpisodes.length > 0 && (
+              <div className="flex-1 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-8 pb-8">
+                <Separator className="bg-white/10 mb-4" />
+                <div className="space-y-2">
+                  {allEpisodes.map(ep => {
+                    const epOffset = episodeOffsetMap.get(ep.key);
+                    const hasCustom = epOffset !== undefined;
+                    return (
+                      <div key={ep.key} className="flex items-center justify-between px-4 py-3 rounded-lg hover:bg-white/5 transition-colors group">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="text-xs font-mono text-white/30 shrink-0 w-12">E{String(ep.episode).padStart(2, '0')}</span>
+                          <span className="text-sm text-white/70 truncate">{ep.name}</span>
+                        </div>
+                        {hasCustom ? (
+                          <div className="font-mono text-xs text-[#E50914] bg-[#E50914]/10 px-2.5 py-1 rounded font-bold shrink-0 ml-3">
+                            {formatOffsetStr(epOffset)}
+                          </div>
+                        ) : globalOffset !== null ? (
+                          <div className="font-mono text-xs text-white/20 px-2.5 py-1 rounded shrink-0 ml-3">
+                            继承全局
+                          </div>
+                        ) : null}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
         </div>
 
