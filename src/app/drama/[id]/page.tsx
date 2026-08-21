@@ -51,7 +51,7 @@ export default async function DramaPage({
         </div>
       )}
 
-      {/* 导航栏 */}
+      {/* 导航 */}
       <header className="relative z-10 px-6 py-8 md:px-12 shrink-0">
         <Link href="/" className="inline-flex items-center text-white/70 hover:text-white font-medium text-sm transition-colors group">
           <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
@@ -59,11 +59,11 @@ export default async function DramaPage({
         </Link>
       </header>
 
-      {/* 主体内容区 */}
-      <div className="relative z-10 flex flex-col lg:flex-row gap-10 lg:gap-16 max-w-7xl mx-auto px-6 md:px-12 flex-1 w-full pb-20 items-start">
+      {/* 主体内容区 - 三栏结构 (Poster | Info | Tools) */}
+      <div className="relative z-10 flex flex-col lg:flex-row gap-8 xl:gap-12 max-w-[1600px] mx-auto px-6 md:px-12 flex-1 w-full pb-20 items-start">
         
-        {/* 左侧：浮雕海报与信息 */}
-        <div className="lg:w-[320px] shrink-0 flex flex-col space-y-6 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-100 fill-mode-both">
+        {/* 第 1 栏：浮雕海报 */}
+        <div className="w-full sm:w-[280px] lg:w-[280px] xl:w-[320px] shrink-0 flex flex-col animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-100 fill-mode-both mx-auto lg:mx-0">
           <div className="aspect-[2/3] w-full rounded-xl overflow-hidden bg-[#111111] shadow-[0_20px_50px_rgba(0,0,0,0.5)] border border-white/5 relative ring-1 ring-white/10">
              {posterUrl ? (
                <Image
@@ -77,33 +77,36 @@ export default async function DramaPage({
                <div className="w-full h-full flex items-center justify-center text-white/20">暂无海报</div>
              )}
           </div>
-          <div>
-            <h1 className="text-3xl md:text-4xl font-bold mb-2 tracking-tight drop-shadow-md">{drama.name || drama.original_name}</h1>
-            {drama.original_name && drama.name !== drama.original_name && (
-              <h2 className="text-white/50 text-lg mb-5 font-light">{drama.original_name}</h2>
-            )}
-            <div className="flex flex-wrap gap-2 mb-5">
-              {drama.genres?.map((g: any) => (
-                <Badge key={g.id} variant="outline" className="border-white/20 text-white/70 bg-white/5 backdrop-blur-sm px-3 py-1 font-normal">
-                  {g.name}
-                </Badge>
-              ))}
-            </div>
-            <p className="text-sm text-white/60 leading-relaxed font-light line-clamp-6">
-              {drama.overview || "暂无该剧的中文简介。"}
-            </p>
-          </div>
         </div>
 
-        {/* 右侧：计算器与列表 */}
-        <div className="flex-1 flex flex-col space-y-8 w-full animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300 fill-mode-both">
+        {/* 第 2 栏：影视信息 */}
+        <div className="w-full lg:w-[320px] xl:w-[400px] shrink-0 flex flex-col animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200 fill-mode-both text-center lg:text-left mt-6 lg:mt-0">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-3 tracking-tight drop-shadow-md">{drama.name || drama.original_name}</h1>
+          {drama.original_name && drama.name !== drama.original_name && (
+            <h2 className="text-white/50 text-lg mb-6 font-light">{drama.original_name}</h2>
+          )}
+          <div className="flex flex-wrap justify-center lg:justify-start gap-2 mb-6">
+            {drama.genres?.map((g: any) => (
+              <Badge key={g.id} variant="outline" className="border-white/20 text-white/70 bg-white/5 backdrop-blur-sm px-3 py-1 font-normal">
+                {g.name}
+              </Badge>
+            ))}
+          </div>
+          <p className="text-sm md:text-base text-white/60 leading-relaxed font-light text-left">
+            {drama.overview || "暂无该剧的中文简介。"}
+          </p>
+        </div>
+
+        {/* 第 3 栏：计算器与列表 */}
+        <div className="flex-1 flex flex-col space-y-8 w-full animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-300 fill-mode-both mt-8 lg:mt-0">
           
           <TimecodeCalculator dramaId={id} />
 
-          <div className="bg-black/40 backdrop-blur-2xl rounded-2xl border border-white/10 p-8 shadow-2xl">
+          <div className="bg-black/40 backdrop-blur-2xl rounded-2xl border border-white/10 p-6 md:p-8 shadow-2xl">
             <h3 className="text-xl font-bold mb-1 tracking-tight text-white/90">同步配置库</h3>
             <p className="text-sm text-white/50 mb-6">
-              已为此剧集设定的弹幕偏移。<br/>
+              已为此剧集设定的弹幕偏移。
+              <br/>
               <span className="text-[#E50914] text-xs mt-1 inline-block font-medium bg-[#E50914]/10 px-2 py-0.5 rounded">
                 💡 若需更新，请在上方重新保存，即可覆盖原数据。
               </span>
