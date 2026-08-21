@@ -88,11 +88,11 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
 
   return (
     <Card className="bg-black/40 backdrop-blur-2xl border border-white/10 text-white shadow-2xl rounded-2xl overflow-hidden">
-      {/* 优化1：修正 Header 边距，使其与 Content (px-8) 左侧对齐，将上边距改为 16px (pt-4) */}
-      <CardHeader className="border-b border-white/10 bg-transparent px-8 pt-4 pb-6">
+      {/* 优化1：修正 Header 边距，添加固定高度 h-[114px] 强制对齐 */}
+      <CardHeader className="border-b border-white/10 bg-transparent px-8 pt-4 pb-6 h-[114px]">
         <CardTitle className="text-xl font-bold tracking-tight text-white/90">弹幕时间轴同步</CardTitle>
         <CardDescription className="text-white/50 text-sm mt-2 font-light">
-          寻找两端画面中同一句台词，输入它们的时间码 (如 01:25) 以得出精确差值。
+          输入两端画面同一句台词的时间码 (如 01:25) 以计算精确差值。
         </CardDescription>
       </CardHeader>
       
