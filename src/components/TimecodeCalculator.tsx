@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
@@ -87,16 +86,16 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
   };
 
   return (
-    <Card className="bg-black/40 backdrop-blur-2xl border border-white/10 text-white shadow-2xl rounded-2xl overflow-hidden">
-      {/* 优化1：修正 Header 边距，添加固定高度 h-[114px] 强制对齐 */}
-      <CardHeader className="border-b border-white/10 bg-transparent px-8 pt-4 pb-6 h-[114px]">
-        <CardTitle className="text-xl font-bold tracking-tight text-white/90">弹幕时间轴同步</CardTitle>
-        <CardDescription className="text-white/50 text-sm mt-2 font-light">
+    <div className="bg-black/40 backdrop-blur-2xl border border-white/10 text-white shadow-2xl rounded-2xl overflow-hidden flex flex-col">
+      {/* Header - 与右侧栏完全一致的结构和间距 */}
+      <div className="border-b border-white/10 bg-transparent px-8 pt-4 pb-6 flex flex-col space-y-1.5">
+        <h3 className="text-xl font-bold tracking-tight text-white/90">弹幕时间轴同步</h3>
+        <div className="text-white/50 text-sm mt-2 font-light">
           输入两端画面同一句台词的时间码 (如 01:25) 以计算精确差值。
-        </CardDescription>
-      </CardHeader>
+        </div>
+      </div>
       
-      <CardContent className="p-8 space-y-8">
+      <div className="p-8 space-y-8">
         <div className="grid grid-cols-2 gap-6">
           {/* 优化3：减小标签和输入框的间隙 (space-y-1)，缩小输入框高度 (h-11) */}
           <div className="flex flex-col gap-1">
@@ -193,7 +192,7 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
             </div>
           )}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
