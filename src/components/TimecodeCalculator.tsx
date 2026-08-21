@@ -125,8 +125,8 @@ export function TimecodeCalculator({ dramaId }: { dramaId: string }) {
             </p>
           </div>
           
-          {/* 优化5：时间轴设计更宽松 (h-28, space-y-8, -top-8, -bottom-8) */}
-          <div className="w-full h-28 relative overflow-hidden flex flex-col justify-center space-y-8 px-8 bg-white/5 rounded-xl border border-white/5">
+          {/* 优化5：时间轴设计更宽松，调整高度与边距达到视觉平衡 (h-36, px-6) */}
+          <div className="w-full h-36 relative overflow-hidden flex flex-col justify-center space-y-8 px-6 bg-white/5 rounded-xl border border-white/5">
              <div className="h-1 bg-white/20 relative w-full self-center rounded-full">
                 <div className="absolute left-0 -top-8 text-[10px] text-white/40 font-mono tracking-wider">韩小圈</div>
                 <div className="absolute left-1/2 w-2 h-2 -ml-1 -mt-0.5 rounded-full bg-white shadow-[0_0_8px_white]"></div>
