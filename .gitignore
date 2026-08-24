@@ -42,3 +42,9 @@ next-env.d.ts
 
 # database
 *.db
+
+# python
+__pycache__/
+*.py[cod]
+*$py.class
+

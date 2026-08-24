@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#180B10" />
+      <stop offset="50%" stop-color="#0E0608" />
+      <stop offset="100%" stop-color="#050204" />
+    </linearGradient>
+
+    <!-- Border Gradient -->
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF3366" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#E50914" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#800A15" stop-opacity="0.7" />
+    </linearGradient>
+
+    <!-- Danmaku Bubble Main Gradient -->
+    <linearGradient id="bubbleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF2E56" />
+      <stop offset="60%" stop-color="#E50914" />
+      <stop offset="100%" stop-color="#A80610" />
+    </linearGradient>
+
+    <!-- Sync Glow Gradient -->
+    <linearGradient id="syncGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FFE4E8" />
+    </linearGradient>
+
+    <radialGradient id="ambientGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E50914" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#E50914" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Ambient Glow -->
+  <circle cx="256" cy="256" r="230" fill="url(#ambientGlow)" />
+
+  <!-- Squircle Base -->
+  <rect x="24" y="24" width="464" height="464" rx="120" fill="url(#bgGrad)" stroke="url(#borderGrad)" stroke-width="12" />
+
+  <!-- Outer Speech / Danmaku Bubble with Tail -->
+  <path d="M 120 140 
+           C 120 106.86 146.86 80 180 80 
+           L 332 80 
+           C 365.14 80 392 106.86 392 140 
+           L 392 284 
+           C 392 317.14 365.14 344 332 344 
+           L 210 344 
+           L 144 398 
+           C 134 406 120 399 120 386 
+           Z" 
+        fill="url(#bubbleGrad)" />
+
+  <!-- Top Highlight on Bubble -->
+  <path d="M 180 92 
+           L 332 92 
+           C 358.5 92 380 113.5 380 140 
+           C 380 116 358 98 332 98 
+           L 180 98 
+           C 154 98 132 116 132 140 
+           C 132 113.5 153.5 92 180 92 Z" 
+        fill="#FFFFFF" 
+        opacity="0.3" />
+
+  <!-- Danmaku Fast Stream Lines -->
+  <rect x="156" y="132" width="70" height="18" rx="9" fill="#FFFFFF" opacity="0.95" />
+  <rect x="240" y="132" width="116" height="18" rx="9" fill="#FFFFFF" opacity="0.95" />
+  
+  <!-- Central Sync & Play Icon Core -->
+  <!-- Sync Arrow 1 (Top-Right Arc) -->
+  <path d="M 216 190 
+           C 255 180 294 195 312 226 
+           M 318 206 L 316 232 L 290 230" 
+        fill="none" 
+        stroke="url(#syncGrad)" 
+        stroke-width="22" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" />
+
+  <!-- Central Play Triangle in Sync Ring -->
+  <polygon points="238,222 284,248 238,274" fill="#FFFFFF" />
+
+  <!-- Sync Arrow 2 (Bottom-Left Arc) -->
+  <path d="M 296 302 
+           C 257 312 218 297 200 266 
+           M 194 286 L 196 260 L 222 262" 
+        fill="none" 
+        stroke="url(#syncGrad)" 
+        stroke-width="22" 
+        stroke-linecap="round" 
+        stroke-linejoin="round" />
+
+  <!-- Sub Danmaku Capsule (Bottom Stream) -->
+  <rect x="180" y="432" width="152" height="20" rx="10" fill="#E50914" opacity="0.8" />
+  <rect x="348" y="432" width="48" height="20" rx="10" fill="#FF3366" opacity="0.7" />
+</svg>
