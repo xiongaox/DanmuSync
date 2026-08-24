@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Trash2, Bookmark } from "lucide-react";
 
 function parseTimecode(tc: string): number {
   if (!tc) return 0;
@@ -136,7 +137,7 @@ export function TimecodeCalculator({ dramaId, globalOffsetId }: { dramaId: strin
               maxLength={8}
               value={hxTime}
               onChange={(e) => handleTimeChange(e, setHxTime)}
-              className="font-mono text-xl h-11 bg-white/5 border-white/10 text-white focus-visible:ring-[#E50914] focus-visible:border-[#E50914] placeholder:text-white/20 text-center rounded-xl shadow-inner transition-all"
+              className="font-mono text-xl h-11 bg-white/5 border-white/10 text-white focus-visible:ring-[#E50914] focus-visible:border-[#E50914] placeholder:text-white/20 text-center rounded-xl shadow-inner transition-all [&:-webkit-autofill]:bg-transparent [&:-webkit-autofill]:[-webkit-text-fill-color:white] [&:-webkit-autofill]:[transition:background-color_5000s_ease-in-out_0s]"
             />
           </div>
           <div className="flex flex-col gap-1">
@@ -147,7 +148,7 @@ export function TimecodeCalculator({ dramaId, globalOffsetId }: { dramaId: strin
               maxLength={8}
               value={embyTime}
               onChange={(e) => handleTimeChange(e, setEmbyTime)}
-              className="font-mono text-xl h-11 bg-white/5 border-white/10 text-white focus-visible:ring-[#E50914] focus-visible:border-[#E50914] placeholder:text-white/20 text-center rounded-xl shadow-inner transition-all"
+              className="font-mono text-xl h-11 bg-white/5 border-white/10 text-white focus-visible:ring-[#E50914] focus-visible:border-[#E50914] placeholder:text-white/20 text-center rounded-xl shadow-inner transition-all [&:-webkit-autofill]:bg-transparent [&:-webkit-autofill]:[-webkit-text-fill-color:white] [&:-webkit-autofill]:[transition:background-color_5000s_ease-in-out_0s]"
             />
           </div>
         </div>
@@ -169,7 +170,17 @@ export function TimecodeCalculator({ dramaId, globalOffsetId }: { dramaId: strin
                 : "border-white/20 text-white hover:bg-white/10 bg-white/5"
             }`}
           >
-            {isSaving ? "..." : globalOffsetId ? "移除" : "标记"}
+            {isSaving ? "..." : globalOffsetId ? (
+              <>
+                <Trash2 className="w-5 h-5 mr-1" />
+                移除
+              </>
+            ) : (
+              <>
+                <Bookmark className="w-5 h-5 mr-1" />
+                标记
+              </>
+            )}
           </Button>
         </div>
 
@@ -218,11 +229,11 @@ export function TimecodeCalculator({ dramaId, globalOffsetId }: { dramaId: strin
                     <div className="flex gap-4">
                        <div className="flex-1 space-y-3">
                          <label className="text-xs text-white/50 tracking-wider">季 (Season)</label>
-                         <Input type="number" value={season} onChange={e=>setSeason(e.target.value)} className="bg-white/5 border-white/10 text-white focus-visible:ring-white/20 h-10 text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
+                         <Input type="number" value={season} onChange={e=>setSeason(e.target.value)} className="bg-white/5 border-white/10 text-white focus-visible:ring-white/20 h-10 text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&:-webkit-autofill]:bg-transparent [&:-webkit-autofill]:[-webkit-text-fill-color:white] [&:-webkit-autofill]:[transition:background-color_5000s_ease-in-out_0s]" />
                        </div>
                        <div className="flex-1 space-y-3">
                          <label className="text-xs text-white/50 tracking-wider">集 (Episode)</label>
-                         <Input type="number" value={episode} onChange={e=>setEpisode(e.target.value)} className="bg-white/5 border-white/10 text-white focus-visible:ring-white/20 h-10 text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
+                         <Input type="number" value={episode} onChange={e=>setEpisode(e.target.value)} className="bg-white/5 border-white/10 text-white focus-visible:ring-white/20 h-10 text-center [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none [&:-webkit-autofill]:bg-transparent [&:-webkit-autofill]:[-webkit-text-fill-color:white] [&:-webkit-autofill]:[transition:background-color_5000s_ease-in-out_0s]" />
                        </div>
                     </div>
                     <div className="flex gap-3">
